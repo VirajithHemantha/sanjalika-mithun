@@ -2,30 +2,21 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles, Heart } from 'lucide-react';
 import { CornerFlowers } from './CornerFlowers';
+import { getGuestFromUrl } from '../guest';
 
 export const HeroContent: React.FC = () => {
-  const searchParams = new URLSearchParams(window.location.search);
-  const prefix = searchParams.get('prefix');
-  const name = searchParams.get('name');
-  
-  const invitationText = (prefix && name)
-    ? `We cordially invite ${prefix} ${name}`
-    : `Together with our families, we joyfully invite you to join us`;
+  const guest = getGuestFromUrl();
+
+  const invitationText = guest
+    ? <>We cordially invite <span className="not-italic font-semibold text-brand-primary">{guest}</span> to celebrate our special day with us</>
+    : `With the blessings of Almighty God and their loving families, we request the honour of your presence`;
 
   return (
     <section className="relative min-h-screen py-24 sm:py-32 flex items-center justify-center overflow-hidden">
       <CornerFlowers position="all" opacity={0.8} scale={1.8} />
       {/* Background Image with Elegant Overlays */}
       <div className="absolute inset-0 z-0 bg-brand-ivory overflow-hidden">
-        <video
-          src="/give_beautiful_live_video_202604291917.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-white/40 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-white/45" />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 via-transparent to-brand-primary/5" />
         <div className="absolute inset-0 bg-brand-primary/5 mix-blend-multiply" />
       </div>
@@ -51,10 +42,10 @@ export const HeroContent: React.FC = () => {
 
           <div className="relative mb-12 w-full flex justify-center">
             <h1 className="relative text-6xl sm:text-8xl lg:text-9xl font-display text-stone-800 leading-tight drop-shadow-sm">
-              Loshani <br className="sm:hidden" />
+              Sanjalika <br className="sm:hidden" />
               <span className="text-stone-900 italic font-light mx-4 sm:mx-8 text-5xl sm:text-7xl lg:text-8xl inline-block -translate-y-2 sm:-translate-y-4">&</span>
               <br className="sm:hidden" />
-              Nuwan
+              Mithun
             </h1>
           </div>
 
@@ -72,7 +63,7 @@ export const HeroContent: React.FC = () => {
             <div className="relative px-4 sm:px-16 py-4 sm:py-6 bg-white/70 backdrop-blur-lg border border-brand-primary/50 rounded-full shadow-[0_8px_30px_rgba(70,130,180,0.1)] flex items-center justify-center">
               <span className="relative text-xl sm:text-4xl font-serif text-brand-primary tracking-[0.1em] sm:tracking-[0.3em] font-medium drop-shadow-sm flex items-center gap-2 sm:gap-4 whitespace-nowrap">
                 <Sparkles className="w-4 h-4 text-brand-primary-light" />
-                19 . 09 . 2026
+                28 . 01 . 2027
                 <Sparkles className="w-4 h-4 text-brand-primary-light" />
               </span>
             </div>

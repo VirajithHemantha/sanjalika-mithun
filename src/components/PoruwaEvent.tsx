@@ -28,7 +28,7 @@ export const PoruwaEvent: React.FC = () => {
               </h2>
 
               <p className="text-stone-500/90 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
-                A beautiful afternoon of dining, blessings, and celebration following our wedding ceremony, starting from 11:00 AM onwards.
+                A beautiful afternoon of dining, blessings, and celebration following the Poruwa ceremony, from 12:00 PM to 4:00 PM.
 
               </p>
 
@@ -40,8 +40,17 @@ export const PoruwaEvent: React.FC = () => {
                     <Calendar className="w-5 h-5 text-poruwa-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">Saturday, September 19, 2026</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Jetwing Blue Negombo</p>
+                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">Thursday, January 28, 2027</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Golden River Hotel, Wennappuwa</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Golden+River+Hotel+Wennappuwa"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-3 text-[10px] uppercase tracking-[0.25em] font-bold text-poruwa-primary hover:text-stone-800 transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Get Directions
+                    </a>
                   </div>
                 </div>
 
@@ -52,7 +61,7 @@ export const PoruwaEvent: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">11:00 AM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Guest Arrival</p>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Poruwa Ceremony</p>
                   </div>
                 </div>
 
@@ -61,8 +70,8 @@ export const PoruwaEvent: React.FC = () => {
                     <Heart className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">11:30 AM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Couple's Grand Entrance</p>
+                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">12:00 PM</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Wedding Reception Begins</p>
                   </div>
                 </div>
 
@@ -90,11 +99,11 @@ export const PoruwaEvent: React.FC = () => {
             >
               <div className="absolute -inset-4 sm:-inset-6 border-[2px] border-poruwa-light/60 rounded-[3rem] -z-10 -translate-x-4 sm:-translate-x-8 translate-y-4 sm:translate-y-8" />
 
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-[3rem] overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-poruwa-bg group flex items-center justify-center">
+              <div className="relative aspect-square rounded-[3rem] overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-poruwa-bg group flex items-center justify-center">
                 <img
-                  src="/15.jpg"
-                  alt="Poruwa Ceremony"
-                  className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
+                  src="/golden-river-hotel.webp"
+                  alt="Golden River Hotel"
+                  className="w-full h-full object-cover object-[45%_50%] transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-poruwa-primary/20 to-transparent mix-blend-overlay opacity-60 group-hover:opacity-30 transition-opacity duration-1000" />
               </div>
@@ -110,7 +119,7 @@ export const PoruwaEvent: React.FC = () => {
                 <Sparkles className="w-5 h-5 text-poruwa-primary mb-3" />
                 <h4 className="font-display text-xl sm:text-2xl text-stone-800 mb-2">Tradition & Joy</h4>
                 <p className="text-stone-500/90 font-serif text-[11px] sm:text-[14px] leading-snug">
-                  Honor our heritage and celebrate late into the night.
+                  Honor our heritage and celebrate with us through the afternoon.
                 </p>
               </motion.div>
             </motion.div>

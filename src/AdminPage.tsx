@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Copy, CheckCircle, Link as LinkIcon, ArrowRight, MessageSquare } from 'lucide-react';
+import { PREFIXES, GROOM_NAME, BRIDE_NAME, buildDisplayName, buildInviteLink } from './guest';
 
 export const AdminPage: React.FC = () => {
   const [prefix, setPrefix] = useState('Mr. & Mrs.');
@@ -9,30 +10,21 @@ export const AdminPage: React.FC = () => {
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
 
-  const prefixes = [
-    'Mr.',
-    'Mrs.',
-    'Miss',
-    'Mr. & Mrs.',
-    'Family',
-    'Dear'
-  ];
+  const [displayName, setDisplayName] = useState('');
+  const [toast, setToast] = useState('');
+  const prefixes = PREFIXES;
 
   const handleGenerate = () => {
-    if (!guestName.trim()) return;
-    
-    // Construct the link using the current origin
-    const url = new URL(window.location.origin);
-    url.searchParams.set('prefix', prefix);
-    url.searchParams.set('name', guestName.trim());
-    
-    setGeneratedLink(url.toString());
+    const dn = buildDisplayName(prefix, guestName);
+    if (!dn) return;
+    setDisplayName(dn);
+    setGeneratedLink(buildInviteLink(dn));
     setCopiedLink(false);
     setCopiedMessage(false);
   };
 
   const getFullMessage = () => {
-    return `Dear ${prefix} ${guestName.trim()} ❤️
+    return `Dear ${displayName} ❤️
 
 With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
 
@@ -43,13 +35,19 @@ ${generatedLink}
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
-❤️ Nuwan & Loshani`;
+❤️ ${BRIDE_NAME} & ${GROOM_NAME}`;
+  };
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 2000);
   };
 
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(generatedLink);
       setCopiedLink(true);
+      showToast('Link copied!');
       setTimeout(() => setCopiedLink(false), 2000);
     } catch (err) {
       console.error('Failed to copy link: ', err);
@@ -60,6 +58,7 @@ With love,
     try {
       await navigator.clipboard.writeText(getFullMessage());
       setCopiedMessage(true);
+      showToast('Message copied!');
       setTimeout(() => setCopiedMessage(false), 2000);
     } catch (err) {
       console.error('Failed to copy message: ', err);
@@ -136,13 +135,17 @@ With love,
               <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-primary mb-3 ml-2">Your Unique Link</label>
               
               <div className="flex flex-col gap-4">
-                <div className="w-full bg-white/90 px-6 py-4 rounded-full border border-brand-primary/20 font-mono text-sm text-stone-600 truncate overflow-x-auto shadow-inner flex-grow">
+                <p className="font-serif text-lg text-stone-700 ml-2">
+                  Greeting: <span className="font-semibold">Dear {displayName} ❤️</span>
+                </p>
+                <div className="w-full bg-white/90 px-6 py-4 rounded-full border border-brand-primary/20 font-mono text-sm text-stone-600 break-all shadow-inner flex-grow">
                   {generatedLink}
                 </div>
                 
                 <div className="flex flex-col sm:flex-row gap-3 mt-2">
                   <button
                     onClick={handleCopyLink}
+                    disabled={!generatedLink}
                     className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-full font-sans tracking-[0.1em] font-bold text-xs uppercase transition-all duration-300 ${
                       copiedLink 
                         ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' 
@@ -162,6 +165,7 @@ With love,
 
                   <button
                     onClick={handleCopyMessage}
+                    disabled={!generatedLink}
                     className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-full font-sans tracking-[0.1em] font-bold text-xs uppercase transition-all duration-300 ${
                       copiedMessage 
                         ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' 
@@ -191,6 +195,12 @@ With love,
           )}
         </div>
       </motion.div>
+
+      {toast && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-sm px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+          <CheckCircle className="w-4 h-4 text-green-400" /> {toast}
+        </div>
+      )}
     </div>
   );
 };

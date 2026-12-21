@@ -24,11 +24,11 @@ export const ChurchEvent: React.FC = () => {
               </div>
 
               <h2 className="text-5xl sm:text-6xl lg:text-7xl font-display text-stone-800 mb-8 leading-[1.1] drop-shadow-sm">
-                Church <span className="italic font-light text-church-primary">Function</span>
+                Nuptial <span className="italic font-light text-church-primary">Mass</span>
               </h2>
 
               <p className="text-stone-500/90 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
-                A blessing under sacred arches. We joyfully invite you to join us as we say our vows and begin our journey together.
+                “What God has joined together, let no one separate.” — Mark 10:9. Join us as we are united in the Sacrament of Holy Matrimony.
               </p>
 
               <div className="relative space-y-10 ml-10 sm:ml-12 border-l-[1.5px] border-church-primary/40 pl-10 sm:pl-12 py-4">
@@ -39,8 +39,17 @@ export const ChurchEvent: React.FC = () => {
                     <Calendar className="w-5 h-5 text-church-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">Saturday, September 19, 2026</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">St. Mary’s Church Negombo</p>
+                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">Thursday, January 28, 2027</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Holy Rosary Shrine, Bandirippuwa</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Holy+Rosary+Shrine+Bandirippuwa"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-3 text-[10px] uppercase tracking-[0.25em] font-bold text-church-primary hover:text-stone-800 transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Get Directions
+                    </a>
                   </div>
                 </div>
 
@@ -50,7 +59,7 @@ export const ChurchEvent: React.FC = () => {
                     <Clock className="w-5 h-5 text-church-light" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">09:00 AM</h4>
+                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">07:30 AM</h4>
                     <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Guest Arrival</p>
                   </div>
                 </div>
@@ -60,18 +69,8 @@ export const ChurchEvent: React.FC = () => {
                     <Heart className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">09:30 AM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Holy Mass Begins</p>
-                  </div>
-                </div>
-
-                <div className="relative group">
-                  <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-white rounded-full border border-church-primary/30 shadow-sm flex items-center justify-center group-hover:border-church-primary transition-all duration-500">
-                    <Clock className="w-5 h-5 text-church-light" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">10:30 AM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Blessings & Photographs</p>
+                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">08:00 AM</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">The Nuptial Mass Begins</p>
                   </div>
                 </div>
 
@@ -91,11 +90,11 @@ export const ChurchEvent: React.FC = () => {
             >
               <div className="absolute -inset-4 sm:-inset-6 border-[2px] border-church-light/50 rounded-t-full -z-10 translate-x-4 sm:translate-x-8 translate-y-4 sm:translate-y-8" />
               
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-t-full overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-church-bg group flex items-center justify-center">
+              <div className="relative aspect-square rounded-t-full overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-church-bg group flex items-center justify-center">
                 <img 
-                  src="/1.jpg" 
-                  alt="Church Function" 
-                  className="w-full h-full object-cover object-left transition-transform duration-[2s] ease-out group-hover:scale-105"
+                  src="/holy-rosary-shrine.jpg"
+                  alt="Holy Rosary Shrine" 
+                  className="w-full h-full object-cover object-center transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-church-primary/10 mix-blend-overlay opacity-60 group-hover:opacity-20 transition-opacity duration-1000" />
               </div>
