@@ -3,13 +3,16 @@ import { motion, AnimatePresence } from 'motion/react';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { submitToGoogleSheet } from '../googleSheets';
+import { getGuestFromUrl } from '../guest';
 import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
 
 export const RSVPForm: React.FC = () => {
+  // Guest name comes automatically from the personalised link made in /admin
+  const invitedName = getGuestFromUrl();
   const [formData, setFormData] = useState({
-    fullName: '',
+    fullName: invitedName,
     guests: '1',
-    dietaryNotes: '',
+    wishes: '',
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
@@ -23,7 +26,7 @@ export const RSVPForm: React.FC = () => {
       await submitToGoogleSheet('rsvp', {
         fullName: formData.fullName,
         guests: normalizedGuests,
-        dietaryNotes: formData.dietaryNotes,
+        wishes: formData.wishes,
         submittedAt: new Date().toISOString(),
       });
 
@@ -39,7 +42,7 @@ export const RSVPForm: React.FC = () => {
       }
 
       setStatus('success');
-      setFormData({ fullName: '', guests: '1', dietaryNotes: '' });
+      setFormData({ fullName: invitedName, guests: '1', wishes: '' });
     } catch (error) {
       console.error('Error sending RSVP to Google Sheets: ', error);
       setStatus('error');
@@ -149,12 +152,12 @@ export const RSVPForm: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Dietary Notes (Optional)</label>
+                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Wishes for the Couple (Optional)</label>
                   <textarea
-                    placeholder="We'd love to know if you have any allergies..."
+                    placeholder="Share your love and blessings with Sanjalika & Mithun..."
                     className="w-full bg-white/80 px-6 py-4 rounded-[2rem] border border-stone-200/60 focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary-light/40 outline-none transition-all duration-300 h-28 resize-none font-serif italic text-lg shadow-inner placeholder:text-stone-300"
-                    value={formData.dietaryNotes}
-                    onChange={(e) => setFormData({ ...formData, dietaryNotes: e.target.value })}
+                    value={formData.wishes}
+                    onChange={(e) => setFormData({ ...formData, wishes: e.target.value })}
                   />
                 </div>
 
