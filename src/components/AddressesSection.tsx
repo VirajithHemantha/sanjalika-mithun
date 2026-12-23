@@ -22,7 +22,7 @@ const venues = [
     title: 'Wedding Reception',
     name: 'Golden River Hotel',
     address: 'Wennappuwa, Sri Lanka',
-    time: '12:00 PM',
+    time: '11:30 AM',
     image: '/golden-river-hotel.webp',
     imagePosition: '45% 50%',
     url: 'https://www.google.com/maps/search/?api=1&query=Golden+River+Hotel+Wennappuwa',

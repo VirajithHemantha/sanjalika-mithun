@@ -28,7 +28,7 @@ export const PoruwaEvent: React.FC = () => {
               </h2>
 
               <p className="text-stone-500/90 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
-                A beautiful afternoon of dining, blessings, and celebration following the Poruwa ceremony, from 12:00 PM to 4:00 PM.
+                A beautiful afternoon of dining, blessings, and celebration following the Poruwa ceremony, from 11:30 AM to 4:00 PM.
 
               </p>
 
@@ -60,7 +60,7 @@ export const PoruwaEvent: React.FC = () => {
                     <Clock className="w-5 h-5 text-poruwa-light" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">11:00 AM</h4>
+                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">10:40 AM</h4>
                     <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Poruwa Ceremony</p>
                   </div>
                 </div>
@@ -70,7 +70,7 @@ export const PoruwaEvent: React.FC = () => {
                     <Heart className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">12:00 PM</h4>
+                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">11:30 AM</h4>
                     <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Wedding Reception Begins</p>
                   </div>
                 </div>
