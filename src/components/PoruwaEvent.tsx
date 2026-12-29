@@ -28,7 +28,7 @@ export const PoruwaEvent: React.FC = () => {
               </h2>
 
               <p className="text-stone-500/90 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
-                A beautiful afternoon of dining, blessings, and celebration following the Poruwa ceremony, from 11:30 AM to 4:00 PM.
+                A beautiful afternoon of dining, blessings, and celebration following the Poruwa ceremony, from 10:40 AM to 4:00 PM.
 
               </p>
 
